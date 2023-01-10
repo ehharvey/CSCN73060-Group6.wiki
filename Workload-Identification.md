@@ -1,0 +1,1 @@
+Client sends items from a text file
