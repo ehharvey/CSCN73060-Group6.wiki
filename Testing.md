@@ -1,5 +1,3 @@
-This project requires performance testing.
-
 # Test frameworks
 We need to use a test framework to perform unit tests. We have several options.
 
