@@ -1,8 +1,13 @@
 # Purpose of System
-The purpose of this application is to find real-time average
-of the flight data. The client and server relationship so far seems to be that whenever
-client requests the real-time average of any column data the server will return
-the real-time average of that column data.
+## What is it doing?
+This system finds the real-time average of the flight data.
+
+The client transmits numerical flight data to the server. Flight data are tabular: there are several columns (e.g., categories) of flight data. The client transmits a category and a new value belonging to that category.
+
+When the server receives data, it processes this data. This involves storing the new numerical value with previously received numerical values of that category. The server then calculates the average of all received numerical data of that category (including the newly acquired datum). The server returns this average back to the client.
+
+## How does it do it?
+The system operates using a client-server model over TCP.
 
 # Data Communications
 
