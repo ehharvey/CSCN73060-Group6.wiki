@@ -57,6 +57,5 @@ Server's Communication
 
 # Scalability Concerns
 ## Looking at the software architecture of this legacy code, where do you think scaling up could occur? Write your answer below:
-
+Based on our observations on the application's architecture and review of the source code, The current design of the application is designed to communicate between a single client sending/receiving data from a single server and the data communications can potentially be scaled up so that there can be multiple clients communicating with the server. If the application were to have multiple clients instead of a single client communicating with the server, the application could be scaled up so that the server can handle receiving multiple client data by implementing load balancing to help distribute the incoming data and reduce data communications to slow down.
 ## Where do you think the current design would prevent and make life difficult to scale as per your observations above?
-
