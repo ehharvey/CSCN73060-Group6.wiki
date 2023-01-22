@@ -67,4 +67,10 @@ There are several areas where scaling could occur:
 
 ## Where do you think the current design would prevent and make life difficult to scale as per your observations above?
 
+The current code lacks OOP or any meaningful structure. This makes the overall project challenging to test or extend. It is not open for extension; we are forced to modify.
 
+The application-level data protocol is inefficient, causing difficulties in fulfilling performance-based requirements.
+
+The use of a global variable in the Server may cause challenges in extension or multithreading, should requirements need it.
+
+The program is written for Windows. 
