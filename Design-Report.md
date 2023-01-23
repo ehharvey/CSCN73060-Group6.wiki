@@ -39,6 +39,20 @@ Server's Communication
 # Data Storage Concerns
 
 ## Findings on the client application
+The file I/O happens for the client in 2 places:
+
+1. The GetSize() function, which count the number of lines the file has by looping through each line of data in the file.
+2. For each counted line, it open a file stream to the data file and loop through the lines until it gets the desire line of data, then it closes the file stream.
+
+For the file I/O, each line of data from the data file is stored temporarily then it is throw out, so the memory is not depended on the size of file, but there are many repeated reads that are not need.
+
+The client program stores the ParamNames in a vector object, there are finite amount of ParamNames so there is not concern with the memory usage.
+
+There are two types of packet for the client, one is the header only packet, which contains information of the next packet about the flight data type. Another one is the payload only package, it contains the value related to the previous packet.
+
+Each value from a row of data is separated by ","(commas), the value is parse one at a time to a temporarily variable and the ParamNames and the corresponding value is send individually to the server.
+
+The rxBuffer for the client is 128 bytes size, this imply that the server should only send a package that is no larger than 128 bytes size.
 
 ## Findings on the server application.
 
