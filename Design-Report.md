@@ -96,4 +96,8 @@ The application-level data protocol is inefficient, causing difficulties in fulf
 
 The use of a global variable in the Server may cause challenges in extension or multithreading, should requirements need it.
 
-The program is written for Windows. 
+The program is written for Windows. Some future requirements, such as multiple servers, may be fulfilled by changing the host operating system to be some flavour of Linux.
+
+Numerous inefficiencies in the Client, such as how it reads the text file from the beginning multiple times, may cause issues in fulfilling future performance requirements.
+
+Several inefficiencies in the Server, such as it calculating the average from scratch after receiving another value, may cause issues in fulfilling future performance requirements.
