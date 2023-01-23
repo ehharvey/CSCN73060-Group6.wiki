@@ -55,6 +55,19 @@ Each value from a row of data is separated by ","(commas), the value is parse on
 The rxBuffer for the client is 128 bytes size, this imply that the server should only send a package that is no larger than 128 bytes size.
 
 ## Findings on the server application.
+The server receives two types of packet from the client, a header only packet that contain information of the next packet about the flight data type, and a payload only package that contains the value related to the previous packet.
+
+The flight data type is stored temporarily for processing, and the value is added to the data set in memory and lives there for the life of the program.
+
+There is a array of struct named StorageTypes that stores the 7 types of flight data, the struct contains an unsigned int for storing the size of its data, and it also contains a pointer that points to the float array that stores the data set. 
+
+All value transmitted to the server will get added to the array of corresponding flight data type. Since there is no requirement of how long the data lives or the time duration of a client session, there is a high risk of exhausting the memory resources and cause performance issues.
+
+There are two types of packet for the server, one is the ACK packet which acknowledge the client that the server received the flight data type, and the client should send its corresponding value to server in the next packet. Another packet is a payload only packet, it contains the average value of a data type.
+
+The average value is converted into string representation for data communication.
+
+The rxBuffer for the server application is 128 bytes size, this imply that the client should only send packages that is no larger than 128 bytes in size.
 
 # Workload Identification
 ## Workload 1
