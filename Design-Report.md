@@ -45,14 +45,24 @@ Server's Communication
 
 # Workload Identification
 ## Workload 1
+The client reads flight data from file.
+This is performed regularly. The client first go through the data file read the lines to get the number of lines the file contain. Then it reads the target line of data by open the file and loop until one line before the target line and then read the line. This operation is O(n^2), n is the number of lines in the file.
 
 ## Workload 2
+The data communication between the client and server program.
+This is performed regularly. The communication follows a custom protocol, the client will initial the communication first by sending a message that contains a string to identify the type of flight data, then it waits for server to response with a message that contains "ACK", after receiving the acknowledgment, then the client will send the data value to the server and wait for the server to reply with the average value. This repeats until the end of file.
 
 ## Workload 3
+The server figuring out the category of flight data it receives.
+This is performed regularly. The server performs strcmp on the received message with the string tag, it does this until it finds a match or until it compare with all the tags. The time complexity of this operation is O(nm), n is the average string length of the tags, and m is the number of tags.
 
 ## Workload 4
+The server updates its data set in the memory with newly received value.
+This is performed regularly. The update function updates data by allocating a new array of {old array size + 1} and copy the entire old array over to the new array, then insert the new value to the end. This operating is costly because for every new input you will perform the copying which is O(n), that makes the overall complexity O(n^2), this means the response time will slowly increases as the data set grows.
 
 ## Workload 5
+The server calculate the average of a category of values for every new value it receives.
+This is performed regularly. The average is calculated by looping through the index array and sum all values together and divide by the size, this operation is O(n), this means the response time will slowly increases as the data set grows.
 
 # Scalability Concerns
 ## Looking at the software architecture of this legacy code, where do you think scaling up could occur? Write your answer below:
