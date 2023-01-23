@@ -10,7 +10,6 @@ When the Server receives data, it processes this data. This involves storing the
 The system accomplishes its purpose using a client-server architecture, networked over TCP/IP. A client reads data from a file. The client locates each line the file. For each line, the client parses that line. The Client sends the column name and corresponding value from that line and repeats this transmission for each value in that line. The Server acknowledges once receiving the column name and also receives the corresponding value. It uses this value to calculate a new average for the column, which it sends back to the client. The client displays this new average.
 
 
-The data communication 
 
 # Data Communications
 In the text box below, describe how the data communication is occurring. Can you describe the protocols used (on all levels of the OSI stack)? Can you define the data types used?
