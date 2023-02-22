@@ -1,1 +1,1 @@
-Client sends items from a text file
+![image](https://user-images.githubusercontent.com/36806437/220510307-5992f962-eb99-406f-9327-f222316da210.png)
